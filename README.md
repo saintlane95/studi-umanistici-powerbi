@@ -2,6 +2,8 @@
 
 **Anno accademico 2026/2027**
 
+Progetto didattico di analisi dati, realizzato con **Python, SQL (SQLite e MySQL) e Power BI**.
+
 ## In sintesi
 
 Il dipartimento conta **7.312 studenti** in **45 codici di corso**, distribuiti in modo molto diseguale:
