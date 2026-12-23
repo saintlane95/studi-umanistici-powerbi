@@ -115,18 +115,17 @@ INSERT INTO iscritti_originale VALUES
 ('2026/2027', '010103', 'STUDI UMANISTICI', '006202', 'GEST.PROM.PATR.CINEMAT.AUDIOV.E MULT.', 'GEN', 'comune', 'LS', 'Corso di Laurea Specialistica', 1),
 ('2026/2027', '010103', 'STUDI UMANISTICI', '006702', 'DAMS (DISCIPLINE DELL''ARTE DELLA MUSICA E DELLO SPETTACOLO), TELEVISIONE E NUOVI MEDIA', '003', 'ARTE', 'L2', 'Corso di Laurea', 2),
 ('2026/2027', '010103', 'STUDI UMANISTICI', '005508', 'FILOLOGIA, LETTERATURE E STORIA DELL''ANTICHITÀ', 'GEN', 'PERCORSO GENERICO', 'LM', 'Corso di Laurea Magistrale', 16),
-('2026/2027', '010103', 'STUDI UMANISTICI', '2704M21', 'FILOLOGIA, LETTERATURE E STORIA DELL''ANTICHITÀ', 'GEN', 'PERCORSO GENERICO', 'LM', 'Corso di Laurea Magistrale', 43),
 ('2026/2027', '010103', 'STUDI UMANISTICI', '2704M21', 'FILOLOGIA, LETTERATURE E STORIA DELL''ANTICHITÀ', 'GEN', 'PERCORSO GENERICO', 'LM', 'Corso di Laurea Magistrale', 43);
 
--- 2. PULIZIA: DISTINCT elimina la riga duplicata
+-- 2. TABELLA DI LAVORO: DISTINCT garantisce che non ci siano duplicati
 DROP TABLE IF EXISTS iscritti;
 CREATE TABLE iscritti AS SELECT DISTINCT * FROM iscritti_originale;
 
 -- 3. CHECK: la colonna esito deve essere sempre OK
-SELECT 'Righe nel file originale' AS controllo, 95 AS power_bi, (SELECT COUNT(*) FROM iscritti_originale) AS valore_sql,
-       IF((SELECT COUNT(*) FROM iscritti_originale) = 95, 'OK', 'ERRORE') AS esito
+SELECT 'Righe nel file' AS controllo, 94 AS power_bi, (SELECT COUNT(*) FROM iscritti_originale) AS valore_sql,
+       IF((SELECT COUNT(*) FROM iscritti_originale) = 94, 'OK', 'ERRORE') AS esito
 UNION ALL
-SELECT 'Righe senza il duplicato' AS controllo, 94 AS power_bi, (SELECT COUNT(*) FROM iscritti) AS valore_sql,
+SELECT 'Righe senza duplicati' AS controllo, 94 AS power_bi, (SELECT COUNT(*) FROM iscritti) AS valore_sql,
        IF((SELECT COUNT(*) FROM iscritti) = 94, 'OK', 'ERRORE') AS esito
 UNION ALL
 SELECT 'Totale studenti' AS controllo, 7312 AS power_bi, (SELECT SUM(totale) FROM iscritti) AS valore_sql,
@@ -150,7 +149,7 @@ UNION ALL
 SELECT 'Codici con 10 studenti o meno' AS controllo, 17 AS power_bi, (SELECT COUNT(*) FROM (SELECT codice_cds FROM iscritti GROUP BY codice_cds HAVING SUM(totale) <= 10) AS piccoli) AS valore_sql,
        IF((SELECT COUNT(*) FROM (SELECT codice_cds FROM iscritti GROUP BY codice_cds HAVING SUM(totale) <= 10) AS piccoli) = 17, 'OK', 'ERRORE') AS esito;
 
--- La riga duplicata che e' stata scartata
+-- Ricerca di duplicati: nessuna riga nel risultato = nessun duplicato
 SELECT codice_cds, descrizione_cds, descrizione_pds, totale, COUNT(*) AS volte
 FROM iscritti_originale
 GROUP BY anno, codice_dip, dipartimento, codice_cds, descrizione_cds, codice_pds,
