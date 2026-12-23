@@ -1,48 +1,61 @@
-# Studi Umanistici: analisi degli studenti 2026/2027
+# Distribuzione degli studenti nei corsi di Studi Umanistici
 
-Quanti studenti ci sono nei corsi del dipartimento di Studi Umanistici, e come sono distribuiti?
+**Anno accademico 2026/2027**
 
-**Risposta:** su 7.312 studenti, quasi la metà (45,5%) è in due soli corsi, Scienze della Comunicazione e Lettere. Invece 17 codici di corso su 45 hanno 10 studenti o meno.
+## In sintesi
 
-## Come funziona
+Il dipartimento conta **7.312 studenti** in **45 codici di corso**, distribuiti in modo molto diseguale:
 
-CSV → Python e SQL → 5 file di risultati → Power BI
+- **Due corsi raccolgono quasi metà degli studenti.** Scienze della Comunicazione (2.125) e Lettere (1.202) arrivano insieme al 45,5%.
+- **Tre aree hanno dimensioni simili.** Lettere, culture e linguistica (2.273), Comunicazione (2.125) e DAMS, cinema e spettacolo (2.090) coprono l'88,7% del totale.
+- **Più di un terzo dei codici è quasi vuoto.** 17 codici su 45 hanno 10 studenti o meno: 59 studenti in tutto, lo 0,8%.
 
-1. `analisi.py` legge il CSV e lo carica in un database SQLite.
-2. Cinque query SQL sommano e raggruppano gli studenti.
-3. Ogni risultato viene salvato in un CSV e importato in Power BI.
-4. `check_mysql.sql` ripete i calcoli in MySQL e li confronta con i valori attesi.
+![Report Power BI con i corsi più grandi, il totale, le aree e i corsi piccoli](report.png)
 
-## File
+## Risultati nel dettaglio
 
-| File | Contenuto |
+### Studenti per area
+
+| Area | Studenti | Quota |
+|---|---:|---:|
+| Lettere, culture e linguistica | 2.273 | 31,1% |
+| Comunicazione | 2.125 | 29,1% |
+| DAMS, cinema e spettacolo | 2.090 | 28,6% |
+| Lingue Asia e Africa | 641 | 8,8% |
+| Moda | 183 | 2,5% |
+
+### Studenti per tipo di corso
+
+| Tipo di corso | Studenti | Quota |
+|---|---:|---:|
+| Corso di Laurea (L2) | 5.939 | 81,2% |
+| Corso di Laurea Magistrale (LM) | 1.307 | 17,9% |
+| Corso di Laurea (L1) | 57 | 0,8% |
+| Corso di Laurea Specialistica (LS) | 9 | 0,1% |
+
+## Affidabilità dei dati
+
+I calcoli sono stati eseguiti in SQLite e ripetuti in MySQL, con gli stessi risultati. Per leggere correttamente i numeri occorre tenere presente che:
+
+- **Numero di studenti:** la fonte non descrive la colonna `TOTALE`, interpretata qui come numero di iscritti. È opportuno confermarlo con chi ha fornito i dati.
+- **Riga ripetuta:** una riga compariva due volte, identica in ogni campo (codice `2704M21`, 43 studenti), ed è stata contata una sola volta. Se fossero due gruppi distinti, il totale sarebbe 7.355.
+- **Aree:** non sono presenti nella fonte. Sono state assegnate in base al nome del corso.
+
+## Contenuto della consegna
+
+| File | Descrizione |
 |---|---|
-| `STUDI_UMANISTICI.csv` | Dati usati, senza la riga duplicata |
-| `STUDI_UMANISTICI_originale.csv` | File di partenza, non modificato |
-| `analisi.py` | Script Python con le query |
+| `ultimoday_analisi.pbix` | Report interattivo Power BI |
+| `risultati/` | Tabelle dei risultati in formato CSV |
+| `STUDI_UMANISTICI.csv` | Dati analizzati, senza la riga ripetuta |
+| `STUDI_UMANISTICI_originale.csv` | Dati di partenza, non modificati |
+| `analisi.py` | Procedura di analisi (Python e SQL) |
 | `studi_umanistici.db` | Database SQLite |
-| `risultati/` | I 5 CSV prodotti dalle query |
-| `check_mysql.sql` | Controllo dei calcoli in MySQL |
-| `ultimoday_analisi.pbix` | Report Power BI con i grafici |
+| `check_mysql.sql` | Verifica dei calcoli in MySQL |
 
-## Risultati
+## Come consultare e aggiornare
 
-| Domanda | Risposta |
-|---|---|
-| Che tipo di laurea? | 81,2% L2, 17,9% LM (magistrale), il resto L1 e LS |
-| Corsi più grandi? | Scienze della Comunicazione 2.125, Lettere 1.202 |
-| Aree più grandi? | Lettere, culture e linguistica 2.273; Comunicazione 2.125; DAMS, cinema e spettacolo 2.090 |
-| Codici che iniziano con 27? | 18 codici su 45, con il 65% degli studenti |
-| Corsi piccoli? | 17 codici con 10 studenti o meno, 59 studenti in tutto |
-
-## Come eseguirlo
-
-- **Python 3**, senza librerie aggiuntive: `python analisi.py`
-- **MySQL 8**: aprire `check_mysql.sql` in MySQL Workbench ed eseguirlo. Crea il database `ultimoday_studi_umanistici`.
-- **Power BI Desktop**: aprire `ultimoday_analisi.pbix`. Il pulsante *Aggiorna* cerca i CSV in `A:\powerbiultimoday\risultati`.
-
-## Note sui dati
-
-- La colonna `TOTALE` non è spiegata nel file: è stata interpretata come numero di studenti iscritti.
-- Una riga era ripetuta, identica in ogni colonna (codice `2704M21`, 43 studenti), ed è stata contata una volta sola. Contandola due volte il totale sarebbe 7.355.
-- Le aree non sono nel file: sono assegnate in base al nome del corso.
+- **Consultare il report:** aprire `ultimoday_analisi.pbix` con Power BI Desktop. I dati sono già inclusi.
+- **Rieseguire l'analisi:** `python analisi.py`. Richiede Python 3, senza librerie aggiuntive.
+- **Ripetere la verifica:** eseguire `check_mysql.sql` in MySQL 8.
+- **Aggiornare il report:** se i file vengono spostati, indicare prima la nuova posizione dei CSV in Power BI, da *Trasforma dati > Impostazioni origine dati*.
